@@ -1,4 +1,4 @@
-# Exclude everything
+﻿# Exclude everything
 /*
 
 # Except for default project files
@@ -6,6 +6,8 @@
 !/build-aux
 !/cmake
 !/data
+!/docs
+!/dist
 !/src
 !.clang-format
 !.gersemirc

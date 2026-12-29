@@ -1,6 +1,6 @@
-/*
-Plugin Name
-Copyright (C) <Year> <Developer> <Email Address>
+﻿/*
+Spotify Lyrics for OBS - plugin module
+Copyright (C) 2026
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -22,13 +22,16 @@ with this program. If not, see <https://www.gnu.org/licenses/>
 OBS_DECLARE_MODULE()
 OBS_MODULE_USE_DEFAULT_LOCALE(PLUGIN_NAME, "en-US")
 
+extern struct obs_source_info spotify_lyrics_source_info;
+
 bool obs_module_load(void)
 {
-	obs_log(LOG_INFO, "plugin loaded successfully (version %s)", PLUGIN_VERSION);
+	obs_register_source(&spotify_lyrics_source_info);
+	obs_log(LOG_INFO, "Spotify Lyrics plugin loaded (version %s)", PLUGIN_VERSION);
 	return true;
 }
 
 void obs_module_unload(void)
 {
-	obs_log(LOG_INFO, "plugin unloaded");
+	obs_log(LOG_INFO, "Spotify Lyrics plugin unloaded");
 }

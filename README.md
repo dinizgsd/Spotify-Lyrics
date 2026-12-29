@@ -1,59 +1,67 @@
-# OBS Plugin Template
+# Spotify Lyrics for OBS (Windows)
 
-## Introduction
+A **Windows-only** plugin for **OBS Studio** that shows the lyrics of the song currently playing on Spotify.
 
-The plugin template is meant to be used as a starting point for OBS Studio plugin development. It includes:
+It reads the current song from Spotify on Windows and gets lyrics from [LRCLIB](https://lrclib.net/).
 
-* Boilerplate plugin source code
-* A CMake project file
-* GitHub Actions workflows and repository actions
+> **Platform:** Windows 10/11 (64-bit) + OBS Studio 33.0.3 (64-bit). This plugin does **not** support macOS or Linux.
 
-## Supported Build Environments
+## Features
 
-| Platform  | Tool   |
-|-----------|--------|
-| Windows   | Visual Studio 17 2022 |
-| macOS     | XCode 16.0 |
-| Windows, macOS  | CMake 3.30.5 |
-| Ubuntu 24.04 | CMake 3.28.3 |
-| Ubuntu 24.04 | `ninja-build` |
-| Ubuntu 24.04 | `pkg-config`
-| Ubuntu 24.04 | `build-essential` |
+- **Automatic track detection** from Spotify.
+- **Synced lyrics** showing previous, current, and next lyric lines.
+- **Plain-lyrics fallback** with estimated timing when synced lyrics are not available.
+- **Instrumental** and **No Lyrics Found** status handling.
+- **Auto-fitting width** that follows the current lyric width and keeps the source centered.
+- **Tight background** with adjustable color and transparency.
+- **Long-line handling** — lines shrink to fit instead of being cut off.
+- **Hide when playback is lost** (with a short grace period).
+- **Windows font picker**, plus layout buttons to fix text that doesn't fit.
+- **Debug log** for troubleshooting.
 
-## Quick Start
+## Requirements
 
-An absolute bare-bones [Quick Start Guide](https://github.com/obsproject/obs-plugintemplate/wiki/Quick-Start-Guide) is available in the wiki.
+- Windows 10 or 11
+- OBS Studio 33.0.3 (64-bit)
+- Spotify desktop app
+- Internet access for lyrics lookup
+
+## Download (End User)
+
+Download the Windows installer from this repository:
+
+- [`dist/Spotify-Lyrics-for-OBS-Setup.msi`](dist/Spotify-Lyrics-for-OBS-Setup.msi)
+
+## Install
+
+1. Close OBS Studio.
+2. Double-click `Spotify-Lyrics-for-OBS-Setup.msi`.
+3. If Windows asks for permission, click **Yes**.
+4. Accept the license, keep the suggested folder, and click **Install**.
+5. Leave **Launch OBS Studio** checked if you want OBS to open when setup finishes.
+6. In OBS: **Sources → + → Spotify Lyrics**.
+
+For more details, see [Installation](docs/INSTALLATION.md).
+
+## Quick Start in OBS
+
+1. Start Spotify and play a song.
+2. In OBS, add a **Spotify Lyrics** source to your scene.
+3. Adjust width, height, font, colors, and background to taste.
+4. If the text does not fit the height, use **Revert to last fitting configuration** or **Extend source height to fit text** in the source properties.
+
+The debug log is written to `E:\Spotify OBS Plugin\lyrics_debug.txt` by default (you can change this in the source properties).
 
 ## Documentation
 
-All documentation can be found in the [Plugin Template Wiki](https://github.com/obsproject/obs-plugintemplate/wiki).
+| Document | Contents |
+|----------|----------|
+| [Installation](docs/INSTALLATION.md) | Install, portable OBS, upgrade, and uninstall |
+| [Configuration](docs/CONFIGURATION.md) | Source properties and what they do |
+| [Features & Behavior](docs/FEATURES.md) | How lyrics, timing, and status messages behave |
+| [Troubleshooting](docs/TROUBLESHOOTING.md) | Common problems and fixes |
+| [Installer Guide](docs/INSTALLER.md) | Simple installer steps |
 
-Suggested reading to get up and running:
+## License
 
-* [Getting started](https://github.com/obsproject/obs-plugintemplate/wiki/Getting-Started)
-* [Build system requirements](https://github.com/obsproject/obs-plugintemplate/wiki/Build-System-Requirements)
-* [Build system options](https://github.com/obsproject/obs-plugintemplate/wiki/CMake-Build-System-Options)
-
-## GitHub Actions & CI
-
-Default GitHub Actions workflows are available for the following repository actions:
-
-* `push`: Run for commits or tags pushed to `master` or `main` branches.
-* `pr-pull`: Run when a Pull Request has been pushed or synchronized.
-* `dispatch`: Run when triggered by the workflow dispatch in GitHub's user interface.
-* `build-project`: Builds the actual project and is triggered by other workflows.
-* `check-format`: Checks CMake and plugin source code formatting and is triggered by other workflows.
-
-The workflows make use of GitHub repository actions (contained in `.github/actions`) and build scripts (contained in `.github/scripts`) which are not needed for local development, but might need to be adjusted if additional/different steps are required to build the plugin.
-
-### Retrieving build artifacts
-
-Successful builds on GitHub Actions will produce build artifacts that can be downloaded for testing. These artifacts are commonly simple archives and will not contain package installers or installation programs.
-
-### Building a Release
-
-To create a release, an appropriately named tag needs to be pushed to the `main`/`master` branch using semantic versioning (e.g., `12.3.4`, `23.4.5-beta2`). A draft release will be created on the associated repository with generated installer packages or installation programs attached as release artifacts.
-
-## Signing and Notarizing on macOS
-
-Basic concepts of codesigning and notarization on macOS are explained in the correspodning [Wiki article](https://github.com/obsproject/obs-plugintemplate/wiki/Codesigning-On-macOS) which has a specific section for the [GitHub Actions setup](https://github.com/obsproject/obs-plugintemplate/wiki/Codesigning-On-macOS#setting-up-code-signing-for-github-actions).
+GNU General Public License v2 (see [LICENSE](LICENSE)).
