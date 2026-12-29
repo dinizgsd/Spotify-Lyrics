@@ -1,4 +1,4 @@
-Spotify Lyrics for OBS - MSI Installer (OBS Studio 33.0.3, Windows x64)
+﻿Spotify Lyrics for OBS v0.1.0 - MSI Installer (Windows x64, OBS Studio 33.0.3)
 ======================================================================
 
 HOW TO INSTALL
@@ -27,3 +27,4 @@ TROUBLESHOOTING
 - Source not listed in OBS: restart OBS and verify the path above exists.
 - If the plugin still does not load, confirm the files above exist in the chosen
   plugins folder and restart OBS.
+

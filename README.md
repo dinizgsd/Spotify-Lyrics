@@ -1,6 +1,8 @@
-# Spotify Lyrics for OBS (Windows)
+# Spotify Lyrics for OBS (Windows) — v0.1.0
 
 A **Windows-only** plugin for **OBS Studio** that shows the lyrics of the song currently playing on Spotify.
+
+**Version:** 0.1.0 (initial Windows release)
 
 It reads the current song from Spotify on Windows and gets lyrics from [LRCLIB](https://lrclib.net/).
 
@@ -28,9 +30,9 @@ It reads the current song from Spotify on Windows and gets lyrics from [LRCLIB](
 
 ## Download (End User)
 
-Download the Windows installer from this repository:
+Download the Windows installer (v0.1.0) from this repository:
 
-- [`dist/Spotify-Lyrics-for-OBS-Setup.msi`](dist/Spotify-Lyrics-for-OBS-Setup.msi)
+- [`dist/Spotify-Lyrics-for-OBS-Setup.msi`](dist/Spotify-Lyrics-for-OBS-Setup.msi) (v0.1.0)
 
 ## Install
 
@@ -61,6 +63,11 @@ The debug log is written to `E:\Spotify OBS Plugin\lyrics_debug.txt` by default 
 | [Features & Behavior](docs/FEATURES.md) | How lyrics, timing, and status messages behave |
 | [Troubleshooting](docs/TROUBLESHOOTING.md) | Common problems and fixes |
 | [Installer Guide](docs/INSTALLER.md) | Simple installer steps |
+
+## Version
+
+- **Software version:** 0.1.0
+- **OBS target:** 33.0.3 (Windows x64)
 
 ## License
 

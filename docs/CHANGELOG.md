@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.0
+## 0.1.0 (2026-06-10)
+
+Initial Windows release (v0.1.0).
 
 - Native OBS Studio source plugin for Windows.
 - Detects the current Spotify song from Windows media controls.

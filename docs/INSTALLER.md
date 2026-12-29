@@ -1,4 +1,4 @@
-# Installer Guide
+# Installer Guide (v0.1.0)
 
 The installer is in the `Spotify Lyrics Installer` folder on your Desktop.
 
